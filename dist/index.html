@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050d24" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Figurinhas Repetidas" />
+    <title>Figurinhas Repetidas - Copa 2026</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Copa 2026</p>
+          <h1>Figurinhas Repetidas</h1>
+          <p class="subtitle">Marque os números que você tem repetidos.</p>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Filtros">
+        <label class="search-field" for="searchInput">
+          <span>Buscar seleção</span>
+          <input id="searchInput" type="search" placeholder="Nome ou sigla" autocomplete="off" />
+        </label>
+
+        <label class="marked-filter" for="markedOnlyToggle">
+          <input id="markedOnlyToggle" type="checkbox" />
+          <span>Somente marcadas</span>
+        </label>
+      </section>
+
+      <section class="teams-list" id="teamsList" aria-live="polite"></section>
+    </main>
+
+    <footer class="action-bar" aria-label="Ações">
+      <button class="export-button" id="exportButton" type="button">Exportar texto</button>
+      <button class="clear-button" id="clearButton" type="button">Limpar marcações</button>
+      <p class="empty-export-note" id="emptyExportNote">
+        Nenhuma figurinha repetida foi marcada ainda.
+      </p>
+    </footer>
+
+    <div
+      class="modal-overlay"
+      id="exportModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exportTitle"
+      hidden
+    >
+      <section class="modal-panel">
+        <header class="modal-header">
+          <h2 id="exportTitle">Texto exportado</h2>
+          <button class="icon-button" id="closeExportButton" type="button" aria-label="Fechar">
+            ×
+          </button>
+        </header>
+
+        <textarea id="exportText" class="export-text" readonly aria-label="Texto exportado"></textarea>
+
+        <div class="modal-actions">
+          <button class="primary-action" id="copyButton" type="button">Copiar texto</button>
+          <button class="secondary-action" id="shareButton" type="button">Compartilhar</button>
+          <button class="secondary-action" id="downloadButton" type="button">Baixar .txt</button>
+          <button class="secondary-action" id="shareImageButton" type="button">
+            Compartilhar imagem
+          </button>
+          <button class="secondary-action" id="downloadImageButton" type="button">
+            Baixar imagem
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

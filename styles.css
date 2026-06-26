@@ -1,0 +1,678 @@
+:root {
+  color-scheme: dark;
+  --bg: #050d24;
+  --surface: #0a1838;
+  --surface-strong: #10285b;
+  --surface-soft: #071433;
+  --ink: #f7f8fa;
+  --muted: #9fb3d7;
+  --muted-strong: #d7e4ff;
+  --line: #24457f;
+  --line-soft: #173463;
+  --accent: #ffd35a;
+  --accent-strong: #f2b923;
+  --accent-ink: #061338;
+  --gold: #ffd35a;
+  --danger: #e82f35;
+  --blue-glow: #2f7dff;
+  --shadow: 0 18px 44px rgba(0, 6, 24, 0.42);
+  --focus: #ffd35a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% -12%, rgba(47, 125, 255, 0.35), transparent 38rem),
+    radial-gradient(circle at 8% 18%, rgba(255, 211, 90, 0.12), transparent 18rem),
+    radial-gradient(circle at 95% 86%, rgba(232, 47, 53, 0.16), transparent 22rem),
+    linear-gradient(180deg, #071746 0%, var(--bg) 38%, #030817 100%);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  line-height: 1.4;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-shell {
+  width: min(100% - 24px, 760px);
+  margin: 0 auto;
+  padding: 18px 0 132px;
+}
+
+.hero {
+  display: grid;
+  gap: 18px;
+  padding: 16px 0 8px;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.1rem, 12vw, 3.3rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-shadow: 0 0 24px rgba(47, 125, 255, 0.32);
+}
+
+.subtitle {
+  max-width: 26rem;
+  color: var(--muted-strong);
+  font-size: 1rem;
+}
+
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 10px -12px 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(5, 13, 36, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.search-field {
+  display: grid;
+  gap: 7px;
+}
+
+.search-field span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.search-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+
+.search-field input::placeholder {
+  color: #7389b7;
+}
+
+.marked-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted-strong);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.marked-filter input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.teams-list {
+  display: grid;
+  gap: 12px;
+}
+
+.team-card,
+.empty-state {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 6, 24, 0.28);
+}
+
+.team-card {
+  padding: 14px;
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.team-card.is-open .team-header {
+  margin-bottom: 12px;
+}
+
+.team-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.team-identity {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  min-width: 0;
+}
+
+.team-identity.without-flag {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.team-flag {
+  display: block;
+  width: 46px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: 0 8px 18px rgba(0, 6, 24, 0.34);
+  overflow: hidden;
+}
+
+.team-flag-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-symbol {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(255, 211, 90, 0.18), rgba(47, 125, 255, 0.14));
+  color: var(--gold);
+  font-size: 1.35rem;
+}
+
+.team-name,
+.empty-state h2 {
+  display: block;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.team-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.toggle-indicator {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 1.08rem;
+  line-height: 1;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.team-toggle:hover .toggle-indicator {
+  border-color: var(--blue-glow);
+  background: rgba(47, 125, 255, 0.12);
+}
+
+.team-card.is-open .toggle-indicator {
+  transform: rotate(180deg);
+}
+
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sticker-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  outline: none;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.sticker-button:hover {
+  border-color: var(--blue-glow);
+}
+
+.sticker-button:active {
+  transform: scale(0.96);
+}
+
+.sticker-button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow:
+    0 0 0 3px rgba(255, 211, 90, 0.22),
+    0 0 22px rgba(255, 211, 90, 0.18);
+}
+
+.sticker-button.just-selected {
+  animation: sticker-pop 220ms ease-out;
+}
+
+.sticker-button.just-selected::after {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(255, 211, 90, 0.55);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  animation: sticker-ring 360ms ease-out;
+}
+
+.sticker-number {
+  display: block;
+}
+
+.sticker-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.bulk-add {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.bulk-add label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.bulk-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.bulk-add input {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  outline: none;
+}
+
+.bulk-add input::placeholder {
+  color: #7389b7;
+}
+
+.bulk-add button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 211, 90, 0.62);
+  border-radius: 8px;
+  background: rgba(255, 211, 90, 0.12);
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+@keyframes sticker-pop {
+  0% {
+    transform: scale(0.92);
+  }
+
+  58% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sticker-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.88);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.empty-state {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.action-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  width: min(100% - 20px, 760px);
+  margin: 0 auto;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  background: rgba(5, 13, 36, 0.96);
+  backdrop-filter: blur(14px);
+}
+
+.export-button,
+.clear-button,
+.primary-action,
+.secondary-action,
+.icon-button {
+  min-height: 48px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.export-button,
+.primary-action {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.export-button:disabled,
+.secondary-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.clear-button,
+.secondary-action,
+.icon-button {
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.clear-button {
+  width: 118px;
+  padding: 0 12px;
+  border-color: rgba(232, 47, 53, 0.58);
+  color: #ffb4b4;
+  font-size: 0.84rem;
+}
+
+.empty-export-note {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: end center;
+  padding: 16px;
+  background: rgba(1, 5, 18, 0.76);
+}
+
+.modal-panel {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 620px);
+  max-height: min(82vh, 660px);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.export-text {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.modal-actions {
+  display: grid;
+  gap: 9px;
+}
+
+.toast {
+  position: fixed;
+  right: 12px;
+  bottom: calc(112px + env(safe-area-inset-bottom));
+  left: 12px;
+  z-index: 30;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 211, 90, 0.42);
+  border-radius: 8px;
+  background: #111d43;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.search-field input:focus-visible,
+.marked-filter:focus-within,
+.team-toggle:focus-visible,
+.bulk-add input:focus-visible,
+.bulk-add button:focus-visible,
+.sticker-button:focus-visible,
+.export-button:focus-visible,
+.clear-button:focus-visible,
+.primary-action:focus-visible,
+.secondary-action:focus-visible,
+.icon-button:focus-visible,
+.export-text:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 560px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .marked-filter {
+    min-width: 190px;
+  }
+
+  .number-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .modal-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 370px) {
+  .app-shell {
+    width: min(100% - 16px, 760px);
+  }
+
+  .number-grid {
+    gap: 6px;
+  }
+
+  .sticker-button {
+    min-height: 42px;
+    font-size: 0.92rem;
+  }
+
+  .action-bar {
+    width: min(100% - 16px, 760px);
+    grid-template-columns: 1fr;
+  }
+
+  .clear-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-button,
+  .sticker-button.just-selected,
+  .sticker-button.just-selected::after {
+    animation: none;
+    transition: none;
+  }
+}
